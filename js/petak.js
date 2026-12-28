@@ -36,8 +36,12 @@
     garis(isi?.label);
     const kuis = Web.KUIS[id] ? `<a class="biasa" href="#kuis-${id}">Kuis</a>` : '';
     el('petak-kartu').innerHTML = `<header><span class="no">${i + 1}</span><h1>${t.nama}</h1></header>${
-      `<p>${t.video ? isi.kalimat : 'Videonya sedang dibuat. Tunggu, ya!'}</p>`
+      `<p>${t.video ? isi.kalimat : 'Tempat ini masih disiapkan. Tunggu, ya!'}</p>${t.video ? '' : '<div class="topo-kecil" id="petak-topo"></div>'}`
     }`;
+    if (!t.video) {
+      Web.poseTopo(el('petak-topo'), 'belum');
+      Web.topoBicara(el('petak-topo'), ['sapa-5'], 500);
+    }
     el('petak-tombol').innerHTML = `<a class="biasa" href="#peta">&larr; Peta</a><span class="renggang"></span>${
       t.video ? '<button class="biasa" id="tanya-kerja">Siapa bekerja di sini?</button>' : ''
     }${kuis}${
@@ -46,5 +50,5 @@
     if (t.video) el('tanya-kerja').onclick = () => Web.kotakPekerja(id);
   };
 
-  Web.daftarkan('petak', buka);
+  Web.daftarkan('petak', buka, Web.topoDiam);
 })();

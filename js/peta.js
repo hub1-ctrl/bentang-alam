@@ -42,7 +42,14 @@
     setTimeout(() => (location.hash = `petak-${t.id}`), 620);
   };
 
+  // Topo menyapa sekali setiap web dibuka; disentuh, ia menyapa lagi
+  let sudahMenyapa = false;
+  const sapa = (tunda) => Web.topoBicara(el('peta-topo'), ['sapa-2'], tunda);
+  Web.poseTopo(el('peta-topo'), 'tanya');
+  el('peta-topo').onclick = () => sapa(0);
+
   const buka = () => {
+    if (!sudahMenyapa) sapa(900).then((bunyi) => (sudahMenyapa = bunyi));
     el('peta').classList.remove('mendekat');
     el('peta-latar').style.transform = '';
     const lanjut = Web.TOPIK.find((t) => t.video && !Web.punyaBintang(t.id));
@@ -90,5 +97,5 @@
   Web.saatSimpanan(simpanan);
   simpanan(Web.simpanan);
 
-  Web.daftarkan('peta', buka);
+  Web.daftarkan('peta', buka, Web.topoDiam);
 })();

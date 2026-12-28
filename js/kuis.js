@@ -5,50 +5,22 @@
     benar: ['Hebat, kamu benar!', 'Ya, tepat sekali!', 'Betul! Kamu teliti sekali.'],
     belum: ['Hampir! Ayo, coba lagi.', 'Tidak apa-apa. Yuk, kita pikirkan lagi.', 'Kamu pasti bisa. Coba pilih yang lain.'],
   };
-  const suara = new Audio();
   const giliran = { benar: 0, belum: 0 };
   let kuis = null;
+  let idKuis = '';
   let nomor = 0;
   let sesudah = null; // dipanggil saat kuis di atas video selesai atau dilewati
-  let jamSuara = 0;
 
-  const mulut = (i) => (el('kuis-topo').style.backgroundPositionX = `${-560 * i}px`);
-  const pose = (nama) => {
-    el('kuis-topo').style.backgroundImage = `url(gambar/topo-${nama}.webp)`;
-    mulut(0);
-  };
-
-  const gerakMulut = (urutan) => {
-    if (suara.paused || suara.ended) {
-      mulut(0);
-      return;
-    }
-    mulut(Number(urutan[Math.floor(suara.currentTime * 24)] || 0));
-    requestAnimationFrame(() => gerakMulut(urutan));
-  };
-
-  const diam = () => {
-    clearTimeout(jamSuara);
-    suara.pause();
-  };
-
-  const ucapkan = (nama, tunda = 0) => {
-    diam();
-    jamSuara = setTimeout(() => {
-      suara.src = `suara/${nama}.mp3`;
-      suara
-        .play()
-        .then(() => gerakMulut(Web.MULUT[nama]))
-        .catch(() => {});
-    }, tunda);
-  };
+  const pose = (nama) => Web.poseTopo(el('kuis-topo'), nama);
+  const ucapkan = (daftar, tunda) => Web.topoBicara(el('kuis-topo'), daftar, tunda);
+  const bacakan = (awalan = []) => ucapkan([...awalan, `soal-${idKuis}-${nomor + 1}`], 300);
 
   // Suara dan tulisan di balon Topo selalu kalimat yang sama
   const tanggapi = (jenis, penjelasan) => {
     const i = giliran[jenis]++ % 3;
     Web.bunyi(jenis);
     pose(jenis);
-    ucapkan(`${jenis}-${i + 1}`, 450);
+    ucapkan([`${jenis}-${i + 1}`], 450);
     balon(jenis, SUARA[jenis][i], penjelasan);
   };
 
@@ -70,11 +42,12 @@
   };
 
   const tampilkanSoal = () => {
-    diam();
     const s = kuis.soal[nomor];
     siapkan(`Kuis ${kuis.nama}`, `${nomor + 1} dari ${kuis.soal.length}`);
-    balon('tanya', 'Yuk, jawab!', 'Sentuh jawaban yang menurutmu tepat.');
-    el('kuis-kartu').innerHTML = `${s.cerita ? `${s.cerita} ` : ''}<strong>${s.tanya}</strong>`;
+    balon('tanya', nomor ? 'Yuk, jawab!' : 'Sekarang, ayo kita jawab kuisnya!', 'Sentuh jawaban yang menurutmu tepat.');
+    bacakan(nomor ? [] : ['sapa-3']);
+    el('kuis-kartu').innerHTML = `${s.cerita ? `${s.cerita} ` : ''}<strong>${s.tanya}</strong>
+      <button class="dengar" id="kuis-dengar" aria-label="Dengarkan soalnya lagi"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2e2016" stroke-width="2.2" stroke-linecap="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="#2e2016" stroke-linejoin="round"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>`;
     el('kuis-pilihan').innerHTML = s.pilihan
       .map((p, i) => `<button class="pilih" data-i="${i}" style="animation-delay:${0.35 + i * 0.3}s"><span class="no">${'ABC'[i]}</span>${p}</button>`)
       .join('');
@@ -84,7 +57,7 @@
     siapkan(`Kuis ${kuis.nama}`, 'selesai');
     pose('selesai');
     Web.bunyi('benar');
-    ucapkan('selesai', 450);
+    ucapkan(['selesai'], 450);
     balon('benar', 'Hebat!', 'Kuisnya sudah selesai.');
     el('kuis-kartu').innerHTML = `<strong>Yang sudah kamu pelajari</strong>`;
     el('kuis-pilihan').innerHTML = kuis.soal.map((s) => `<p class="ingat">${s.alasan}</p>`).join('');
@@ -116,7 +89,7 @@
   };
 
   const tutup = () => {
-    diam();
+    Web.topoDiam();
     sesudah = null;
     el('kuis').classList.remove('buka');
   };
@@ -140,6 +113,7 @@
 
   const mulai = (id) => {
     kuis = Web.KUIS[id];
+    idKuis = id;
     nomor = 0;
     el('kuis-lewati').hidden = !sesudah;
     el('kuis').classList.add('buka');
@@ -155,6 +129,9 @@
   Web.kuisTerbuka = () => el('kuis').classList.contains('buka');
 
   el('kuis-lewati').onclick = akhiri;
+  el('kuis-kartu').addEventListener('click', (e) => {
+    if (e.target.closest('.dengar')) bacakan();
+  });
   el('kuis-pilihan').addEventListener('click', (e) => {
     const b = e.target.closest('button.pilih');
     if (b && !b.disabled) jawab(b);

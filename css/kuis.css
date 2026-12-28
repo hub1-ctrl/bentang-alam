@@ -14,7 +14,7 @@
   bottom: 128px;
   width: 560px;
   height: 600px;
-  background: 0 0 / 2800px 600px no-repeat;
+  background: 0 0 / 500% 100% no-repeat;
 }
 .kuis-balon {
   position: absolute;
@@ -76,7 +76,7 @@
   min-height: 236px;
   display: grid;
   align-content: center;
-  padding: 26px 44px 32px;
+  padding: 26px 150px 32px 44px;
   font-size: 40px;
   line-height: 1.3;
 }
@@ -85,6 +85,18 @@
   font-size: 50px;
   line-height: 1.25;
   color: var(--merah);
+}
+.dengar {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--kuning);
+  box-shadow: 0 6px 0 var(--kardus);
 }
 .kuis-pilihan {
   position: absolute;
@@ -169,4 +181,32 @@ a.pilih {
     opacity: 0;
     transform: translateY(24px) scale(0.86);
   }
+}
+
+/* Topo di dalam diorama: gambarnya tepat menutupi Topo di latar, jadi yang bergerak hanya mulutnya */
+.topo-diorama {
+  position: absolute;
+  padding: 0;
+  background: 0 0 / 500% 100% no-repeat;
+  box-shadow: none;
+}
+#depan-topo {
+  left: 879.5px;
+  top: 494.5px;
+  width: 156px;
+  height: 167px;
+}
+#peta-topo {
+  left: 902px;
+  top: 258.5px;
+  width: 115px;
+  height: 123px;
+}
+.mendekat .topo-diorama {
+  visibility: hidden;
+}
+.topo-kecil {
+  width: 280px;
+  height: 300px;
+  background: 0 0 / 500% 100% no-repeat;
 }

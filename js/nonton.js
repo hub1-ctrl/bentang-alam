@@ -87,13 +87,17 @@
 
   const putar = () => {
     el('selesai').hidden = true;
+    Web.topoDiam();
     video.play().catch(() => {});
   };
 
-  const layarSelesai = (judul, tombol) => {
+  const layarSelesai = (judul, tombol, suara) => {
     besarkan(false);
-    el('selesai').innerHTML = `<h1>${judul}</h1><div class="baris">${tombol}</div>`;
+    el('selesai').innerHTML = `${suara ? '<div class="topo-kecil" id="selesai-topo"></div>' : ''}<h1>${judul}</h1><div class="baris">${tombol}</div>`;
     el('selesai').hidden = false;
+    if (!suara) return;
+    Web.poseTopo(el('selesai-topo'), 'selesai');
+    Web.topoBicara(el('selesai-topo'), [suara], 700);
   };
 
   const kosongkan = (v) => {
@@ -180,14 +184,16 @@
       layarSelesai(
         'Hebat! Pelajaran hari ini selesai.',
         '<a class="biasa" href="#kuis">Ulangi kuis</a><a class="utama" href="#peta">Buka peta</a>',
+        'sapa-6',
       );
       return;
     }
     const v = Web.VIDEO[id];
     const ulangKuis = Web.KUIS[id] ? `<a class="biasa" href="#kuis-${id}">Ulangi kuis</a>` : '';
     layarSelesai(
-      dapat ? 'Hebat! Kamu dapat satu bintang.' : 'Videonya selesai.',
+      dapat ? 'Asyik! Kamu dapat satu bintang.' : 'Videonya selesai.',
       `${ulangKuis}<a class="utama" href="${v.lanjut.ke}">${v.lanjut.kata}</a>`,
+      dapat && 'sapa-4',
     );
   };
 
@@ -335,6 +341,7 @@
     clearTimeout(jamKuis);
     jamKuis = 0;
     Web.tutupKuis();
+    Web.topoDiam();
     clearTimeout(jamUlang);
     clearTimeout(jamDiam);
     berhentiMenunggu();

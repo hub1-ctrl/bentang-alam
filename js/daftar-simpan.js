@@ -31,7 +31,7 @@ self.SIMPAN = {
       "inti": true
     },
     "css/kuis.css": {
-      "sidik": "e6d56a1e962a",
+      "sidik": "728ed9f89bbe",
       "inti": true
     },
     "css/nonton.css": {
@@ -239,7 +239,7 @@ self.SIMPAN = {
       "inti": true
     },
     "index.html": {
-      "sidik": "1c69262a4fad",
+      "sidik": "f7e3754e47cc",
       "inti": true
     },
     "js/bunyi.js": {
@@ -255,7 +255,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/data-mulut.js": {
-      "sidik": "0f5fa985fa56",
+      "sidik": "4ad6752f7902",
       "inti": true
     },
     "js/data-topik.js": {
@@ -271,15 +271,15 @@ self.SIMPAN = {
       "inti": true
     },
     "js/kuis.js": {
-      "sidik": "60cdb030452c",
+      "sidik": "8abdc68716b6",
       "inti": true
     },
     "js/mulai.js": {
-      "sidik": "1441a2aa866b",
+      "sidik": "fc60af4c7515",
       "inti": true
     },
     "js/nonton.js": {
-      "sidik": "ab432348f3e0",
+      "sidik": "785a66a7d596",
       "inti": true
     },
     "js/panggung.js": {
@@ -287,15 +287,19 @@ self.SIMPAN = {
       "inti": true
     },
     "js/peta.js": {
-      "sidik": "ec9e0aefd64b",
+      "sidik": "302ce0881f9c",
       "inti": true
     },
     "js/petak.js": {
-      "sidik": "1d83959aec26",
+      "sidik": "a3c6ca5c3de1",
       "inti": true
     },
     "js/simpan.js": {
       "sidik": "cbf3bce5235f",
+      "inti": true
+    },
+    "js/topo.js": {
+      "sidik": "0533d82b7d41",
       "inti": true
     },
     "js/unduh.js": {
@@ -326,12 +330,76 @@ self.SIMPAN = {
       "sidik": "20e41a65dd46",
       "inti": false
     },
+    "suara/sapa-1.mp3": {
+      "sidik": "410d391b30e2",
+      "inti": false
+    },
+    "suara/sapa-2.mp3": {
+      "sidik": "4a1747066206",
+      "inti": false
+    },
+    "suara/sapa-3.mp3": {
+      "sidik": "cfeb5ff3e690",
+      "inti": false
+    },
+    "suara/sapa-4.mp3": {
+      "sidik": "9767668d2c5f",
+      "inti": false
+    },
+    "suara/sapa-5.mp3": {
+      "sidik": "cd25b2d25ce9",
+      "inti": false
+    },
+    "suara/sapa-6.mp3": {
+      "sidik": "3bb08d8a5416",
+      "inti": false
+    },
     "suara/selesai.mp3": {
       "sidik": "95e830a34eae",
       "inti": false
     },
+    "suara/soal-bukit-1.mp3": {
+      "sidik": "5c8ff694ad3b",
+      "inti": false
+    },
+    "suara/soal-bukit-2.mp3": {
+      "sidik": "199fa747592a",
+      "inti": false
+    },
+    "suara/soal-dataran-tinggi-1.mp3": {
+      "sidik": "92815ebe6522",
+      "inti": false
+    },
+    "suara/soal-dataran-tinggi-2.mp3": {
+      "sidik": "938c3009c12a",
+      "inti": false
+    },
+    "suara/soal-gunung-1.mp3": {
+      "sidik": "5b747fb7bf6c",
+      "inti": false
+    },
+    "suara/soal-gunung-2.mp3": {
+      "sidik": "109ec900ed2b",
+      "inti": false
+    },
+    "suara/soal-lembah-1.mp3": {
+      "sidik": "96e1396d574c",
+      "inti": false
+    },
+    "suara/soal-lembah-2.mp3": {
+      "sidik": "69d1372ed6b2",
+      "inti": false
+    },
+    "suara/soal-pekerjaan-1-1.mp3": {
+      "sidik": "64101f78f0ab",
+      "inti": false
+    },
+    "suara/soal-pekerjaan-1-2.mp3": {
+      "sidik": "3ae6475097da",
+      "inti": false
+    },
     "js/daftar-simpan.js": {
-      "sidik": "3dae45bea9e9",
+      "sidik": "e1aac26f89a9",
       "inti": true
     }
   },
