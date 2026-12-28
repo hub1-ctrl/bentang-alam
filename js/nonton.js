@@ -1,4 +1,5 @@
-// Ruang nonton: #nonton-gunung = satu topik, #pelajaran-gunung = pelajaran penuh yang berjalan terus sampai soal.
+// Ruang nonton: #nonton-gunung = satu topik, #pelajaran-gunung = pelajaran penuh yang berjalan terus.
+// Kuis muncul di atas video begitu satu bentang alam selesai dijelaskan.
 // Saat diputar video memenuhi layar; disentuh sekali, video mengecil ke bingkai dan tombolnya kelihatan.
 (() => {
   const { el } = Web;
@@ -14,6 +15,8 @@
   let jamTunggu = 0;
   let jamUlang = 0;
   let catatan = 0;
+  let sudahKuis = false; // kuis bagian ini sudah muncul
+  let jamKuis = 0;
 
   const alamat = (nama) => `video/${nama}.mp4`;
   const berikut = () => Web.PELAJARAN[Web.PELAJARAN.indexOf(id) + 1];
@@ -59,7 +62,7 @@
     el('nonton-bab').innerHTML = v.bab
       .map(([n, d]) => `<button class="bab" data-detik="${d}">${n}<span>${Web.menit(d)}</span></button>`)
       .join('');
-    el('topik-berikut').innerHTML = `${berikut() ? 'Topik berikutnya' : 'Ke soal'} &rarr;`;
+    el('topik-berikut').innerHTML = `${berikut() ? 'Topik berikutnya' : 'Kuis'} &rarr;`;
     jalur();
     bab();
   };
@@ -116,6 +119,7 @@
     siapkanCadangan();
     [video, cadangan] = [cadangan, video];
     id = nama;
+    sudahKuis = false;
     const awal = Web.VIDEO[id].menyambung || 0;
     if (Math.abs(video.currentTime - awal) > 0.05) video.currentTime = awal;
     video.addEventListener(
@@ -133,7 +137,37 @@
     putar();
   };
 
+  const bukaKuis = (lanjut) => {
+    sudahKuis = true;
+    clearTimeout(jamKuis);
+    jamKuis = 0;
+    video.pause();
+    Web.kuisDiVideo(id, lanjut);
+  };
+
+  // Kabar waktu dari pemutar hanya datang beberapa kali sedetik, jadi berhentinya dijadwalkan supaya kalimat Topo tidak terpotong
+  const cekKuis = () => {
+    const sisa = Web.VIDEO[id].kuis - video.currentTime;
+    if (sudahKuis || jamKuis || !(sisa < 0.6 && sisa > -1) || !main()) return;
+    jamKuis = setTimeout(
+      () => {
+        jamKuis = 0;
+        const kini = Web.VIDEO[id]?.kuis - video.currentTime;
+        if (!main() || !(kini < 0.1 && kini > -1)) return;
+        bukaKuis(() => {
+          putar();
+          besarkan(true);
+        });
+      },
+      Math.max(0, sisa * 1000),
+    );
+  };
+
   const tamat = () => {
+    if (Web.KUIS[id] && !sudahKuis) {
+      bukaKuis(tamat);
+      return;
+    }
     const dapat = beriBintang();
     if (penuh && berikut()) {
       sambung();
@@ -144,17 +178,16 @@
     if (penuh) {
       Web.tulisTempat(null);
       layarSelesai(
-        'Pelajaran selesai. Sekarang kita coba soalnya!',
-        '<a class="biasa" href="#peta">Buka peta</a><a class="utama" href="#soal-1">Jawab soal</a>',
+        'Hebat! Pelajaran hari ini selesai.',
+        '<a class="biasa" href="#kuis">Ulangi kuis</a><a class="utama" href="#peta">Buka peta</a>',
       );
       return;
     }
     const v = Web.VIDEO[id];
-    const topik = Web.TOPIK.find((t) => t.video === id);
-    const soal = topik?.soal && !v.lanjut.ke.startsWith('#soal') ? `<a class="biasa" href="#soal-${topik.soal}">Jawab soal</a>` : '';
+    const ulangKuis = Web.KUIS[id] ? `<a class="biasa" href="#kuis-${id}">Ulangi kuis</a>` : '';
     layarSelesai(
       dapat ? 'Hebat! Kamu dapat satu bintang.' : 'Videonya selesai.',
-      `${soal}<a class="utama" href="${v.lanjut.ke}">${v.lanjut.kata}</a>`,
+      `${ulangKuis}<a class="utama" href="${v.lanjut.ke}">${v.lanjut.kata}</a>`,
     );
   };
 
@@ -229,6 +262,7 @@
       el('waktu').textContent = Web.menit(video.currentTime);
       if (video.duration) el('geser').value = (video.currentTime / video.duration) * 1000;
       bab();
+      cekKuis();
       if (video.currentTime > 5) siapkanCadangan();
       if (Math.abs(video.currentTime - catatan) > 5) {
         catatan = video.currentTime;
@@ -255,7 +289,7 @@
     lompat(video.currentTime - 10);
     putar();
   };
-  el('topik-berikut').onclick = () => (location.hash = berikut() ? `${jenis()}-${berikut()}` : 'soal-1');
+  el('topik-berikut').onclick = () => (location.hash = berikut() ? `${jenis()}-${berikut()}` : 'kuis');
   el('geser').addEventListener('input', () => lompat((el('geser').value / 1000) * (video.duration || 0)));
   el('nonton-bab').addEventListener('click', (e) => {
     const b = e.target.closest('.bab');
@@ -265,7 +299,7 @@
   });
 
   addEventListener('keydown', (e) => {
-    if (!el('nonton').classList.contains('buka') || el('kotak').open || e.target.closest('a, button, input')) return;
+    if (!el('nonton').classList.contains('buka') || el('kotak').open || Web.kuisTerbuka() || e.target.closest('a, button, input')) return;
     if (e.key === ' ') jeda();
     else if (e.key === 'ArrowLeft') lompat(video.currentTime - 10);
     else if (e.key === 'ArrowRight') lompat(video.currentTime + 10);
@@ -282,6 +316,7 @@
     id = nama;
     penuh = jenisnya === 'pelajaran';
     catatan = 0;
+    sudahKuis = false;
     el('gagal').hidden = true;
     el('selesai').hidden = true;
     video.classList.add('depan');
@@ -297,6 +332,9 @@
   const tutup = () => {
     catatTempat();
     id = '';
+    clearTimeout(jamKuis);
+    jamKuis = 0;
+    Web.tutupKuis();
     clearTimeout(jamUlang);
     clearTimeout(jamDiam);
     berhentiMenunggu();

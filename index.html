@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bentang Alam bersama Si Topo Tani</title>
-    <meta name="description" content="Belajar 13 bentang alam lewat diorama kertas, video, dan soal." />
+    <meta name="description" content="Belajar 13 bentang alam lewat diorama kertas, video, dan kuis." />
     <meta property="og:title" content="Bentang Alam bersama Si Topo Tani" />
-    <meta property="og:description" content="Belajar 13 bentang alam lewat diorama kertas, video, dan soal." />
+    <meta property="og:description" content="Belajar 13 bentang alam lewat diorama kertas, video, dan kuis." />
     <meta property="og:image" content="https://hub1-ctrl.github.io/bentang-alam/gambar/sampul/web.jpg" />
     <meta name="theme-color" content="#2f6460" />
     <link rel="manifest" href="aplikasi.webmanifest" />
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/dasar.css" />
     <link rel="stylesheet" href="css/halaman.css" />
     <link rel="stylesheet" href="css/nonton.css" />
+    <link rel="stylesheet" href="css/kuis.css" />
   </head>
   <body>
     <main id="panggung">
@@ -37,7 +38,7 @@
         </nav>
         <nav class="meja kanan">
           <a class="utama" id="peta-lanjut" href="#pelajaran-pembuka"></a>
-          <a class="utama" href="#soal-1">Jawab soal</a>
+          <a class="utama" href="#kuis">Kuis</a>
           <button class="biasa" data-layar-penuh>Layar penuh</button>
         </nav>
       </section>
@@ -77,20 +78,23 @@
         </div>
       </section>
 
-      <section id="soal" class="halaman">
-        <div class="latar" id="soal-latar"></div>
-        <div class="kartu soal-kartu" id="soal-kartu" aria-live="polite"></div>
-        <div class="soal-pilihan" id="soal-pilihan"></div>
-        <nav class="bawah">
-          <a class="biasa" href="#peta">&larr; Peta</a>
-          <span class="renggang"></span>
-          <p class="biasa" id="soal-nomor"></p>
-        </nav>
-      </section>
-
       <section id="guru" class="halaman mat">
         <div class="buku" id="guru-buku"></div>
         <nav class="bawah"><a class="utama" href="#peta">&larr; Kembali ke peta</a></nav>
+      </section>
+
+      <section id="kuis" class="halaman mat">
+        <p class="kartu kuis-nomor" id="kuis-nomor"></p>
+        <div class="kuis-balon" id="kuis-balon" aria-live="polite"></div>
+        <div class="kuis-topo" id="kuis-topo"></div>
+        <div class="kartu kuis-kartu" id="kuis-kartu"></div>
+        <div class="kuis-pilihan" id="kuis-pilihan"></div>
+        <nav class="bawah">
+          <a class="biasa" href="#peta">&larr; Peta</a>
+          <button class="biasa" id="kuis-lewati" hidden>Lewati kuis</button>
+          <span class="renggang"></span>
+          <button class="utama" id="kuis-lanjut" hidden></button>
+        </nav>
       </section>
     </main>
 
@@ -98,7 +102,8 @@
 
     <script src="js/daftar-simpan.js"></script>
     <script src="js/data-topik.js"></script>
-    <script src="js/data-soal.js"></script>
+    <script src="js/data-kuis.js"></script>
+    <script src="js/data-mulut.js"></script>
     <script src="js/data-judul.js"></script>
     <script src="js/simpan.js"></script>
     <script src="js/bunyi.js"></script>
@@ -108,7 +113,7 @@
     <script src="js/peta.js"></script>
     <script src="js/petak.js"></script>
     <script src="js/nonton.js"></script>
-    <script src="js/soal.js"></script>
+    <script src="js/kuis.js"></script>
     <script src="js/guru.js"></script>
     <script src="js/mulai.js"></script>
   </body>

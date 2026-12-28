@@ -21,7 +21,7 @@
   let kini = null;
   Web.daftarkan = (nama, buka, tutup, bagian = nama) => (halaman[nama] = { buka, tutup, bagian });
 
-  // Versi baru dipasang saat berada di depan atau peta, supaya tidak memotong video atau soal
+  // Versi baru dipasang saat berada di depan atau peta, supaya tidak memotong video atau kuis
   let adaVersiBaru = false;
   const segarkan = () => {
     if (adaVersiBaru && (kini === 'depan' || kini === 'peta')) location.reload();

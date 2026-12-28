@@ -7,7 +7,7 @@ self.SIMPAN = {
       "inti": true
     },
     "bunyi/belum.wav": {
-      "sidik": "dfc76e52890a",
+      "sidik": "914fc6a339c7",
       "inti": false
     },
     "bunyi/benar.wav": {
@@ -27,7 +27,11 @@ self.SIMPAN = {
       "inti": true
     },
     "css/halaman.css": {
-      "sidik": "7fa3a1f2b94a",
+      "sidik": "1fa8a35bef33",
+      "inti": true
+    },
+    "css/kuis.css": {
+      "sidik": "e6d56a1e962a",
       "inti": true
     },
     "css/nonton.css": {
@@ -210,6 +214,22 @@ self.SIMPAN = {
       "sidik": "56a0e2858046",
       "inti": false
     },
+    "gambar/topo-belum.webp": {
+      "sidik": "e446badc31d4",
+      "inti": false
+    },
+    "gambar/topo-benar.webp": {
+      "sidik": "ee1961b50339",
+      "inti": false
+    },
+    "gambar/topo-selesai.webp": {
+      "sidik": "cc20c7c8c2ae",
+      "inti": false
+    },
+    "gambar/topo-tanya.webp": {
+      "sidik": "7b5f78d08a62",
+      "inti": false
+    },
     "huruf/andika-latin-400-normal.woff2": {
       "sidik": "dd6bb7266c94",
       "inti": true
@@ -219,7 +239,7 @@ self.SIMPAN = {
       "inti": true
     },
     "index.html": {
-      "sidik": "a63b69c07970",
+      "sidik": "1c69262a4fad",
       "inti": true
     },
     "js/bunyi.js": {
@@ -230,20 +250,28 @@ self.SIMPAN = {
       "sidik": "62c20afc9b87",
       "inti": true
     },
-    "js/data-soal.js": {
-      "sidik": "e3cda2df0094",
+    "js/data-kuis.js": {
+      "sidik": "bb1e8332b5a3",
+      "inti": true
+    },
+    "js/data-mulut.js": {
+      "sidik": "0f5fa985fa56",
       "inti": true
     },
     "js/data-topik.js": {
-      "sidik": "48e40fa81504",
+      "sidik": "5732593b3390",
       "inti": true
     },
     "js/guru.js": {
-      "sidik": "c1cc8fabfcbf",
+      "sidik": "3958d713adac",
       "inti": true
     },
     "js/judul.js": {
       "sidik": "fa67bbc7c701",
+      "inti": true
+    },
+    "js/kuis.js": {
+      "sidik": "60cdb030452c",
       "inti": true
     },
     "js/mulai.js": {
@@ -251,11 +279,11 @@ self.SIMPAN = {
       "inti": true
     },
     "js/nonton.js": {
-      "sidik": "c92f1b43ce11",
+      "sidik": "ab432348f3e0",
       "inti": true
     },
     "js/panggung.js": {
-      "sidik": "b9c2fbb3a4e7",
+      "sidik": "b2c41af57c3c",
       "inti": true
     },
     "js/peta.js": {
@@ -263,23 +291,47 @@ self.SIMPAN = {
       "inti": true
     },
     "js/petak.js": {
-      "sidik": "553fb475296e",
+      "sidik": "1d83959aec26",
       "inti": true
     },
     "js/simpan.js": {
       "sidik": "cbf3bce5235f",
       "inti": true
     },
-    "js/soal.js": {
-      "sidik": "201c73a95d3d",
-      "inti": true
-    },
     "js/unduh.js": {
       "sidik": "dedfe97f22fe",
       "inti": true
     },
+    "suara/belum-1.mp3": {
+      "sidik": "7fba83e0fc3c",
+      "inti": false
+    },
+    "suara/belum-2.mp3": {
+      "sidik": "76d6845c194d",
+      "inti": false
+    },
+    "suara/belum-3.mp3": {
+      "sidik": "173ff4220799",
+      "inti": false
+    },
+    "suara/benar-1.mp3": {
+      "sidik": "461b09a16e46",
+      "inti": false
+    },
+    "suara/benar-2.mp3": {
+      "sidik": "35c1609c0cd4",
+      "inti": false
+    },
+    "suara/benar-3.mp3": {
+      "sidik": "20e41a65dd46",
+      "inti": false
+    },
+    "suara/selesai.mp3": {
+      "sidik": "95e830a34eae",
+      "inti": false
+    },
     "js/daftar-simpan.js": {
-      "sidik": "a4bef6c9cb48",
+      "sidik": "3dae45bea9e9",
       "inti": true
     }
   },

@@ -1,6 +1,6 @@
 # Bentang Alam bersama Si Topo Tani
 
-Web belajar IPAS kelas IV tentang bentang alam: peta diorama, video animasi, dan soal.
+Web belajar IPAS kelas IV tentang bentang alam: peta diorama, video animasi, dan kuis.
 
 - Dibuat untuk papan interaktif layar sentuh, bisa juga di laptop.
 - Setelah dibuka sekali saat ada internet, semua gambar dan video tersimpan sendiri dan bisa dipakai tanpa internet.

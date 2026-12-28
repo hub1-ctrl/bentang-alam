@@ -1,4 +1,4 @@
-// Halaman satu petak: nama bagiannya, tombol tonton, pekerja, dan soal
+// Halaman satu petak: nama bagiannya, tombol tonton, pekerja, dan kuis
 (() => {
   const { el } = Web;
 
@@ -34,13 +34,13 @@
     const isi = Web.ISI[id];
     Web.latar(el('petak-latar'), id);
     garis(isi?.label);
-    const soal = t.soal ? `<a class="biasa" href="#soal-${t.soal}">Jawab soal</a>` : '';
+    const kuis = Web.KUIS[id] ? `<a class="biasa" href="#kuis-${id}">Kuis</a>` : '';
     el('petak-kartu').innerHTML = `<header><span class="no">${i + 1}</span><h1>${t.nama}</h1></header>${
       `<p>${t.video ? isi.kalimat : 'Videonya sedang dibuat. Tunggu, ya!'}</p>`
     }`;
     el('petak-tombol').innerHTML = `<a class="biasa" href="#peta">&larr; Peta</a><span class="renggang"></span>${
       t.video ? '<button class="biasa" id="tanya-kerja">Siapa bekerja di sini?</button>' : ''
-    }${soal}${
+    }${kuis}${
       t.video ? `<a class="utama" href="#nonton-${t.video}">Tonton video<small>${Web.lama(Web.VIDEO[t.video].lama)}</small></a>` : ''
     }`;
     if (t.video) el('tanya-kerja').onclick = () => Web.kotakPekerja(id);
